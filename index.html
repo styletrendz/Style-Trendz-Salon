@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STYLE TRENDZ SALON | Men's Hair & Beauty Salon in Quthbullapur, Hyderabad</title>
+<title>STYLE TRENDZ SALON | Est. 2003 | Mr. Balu - Quthbullapur, Hyderabad</title>
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
@@ -18,17 +18,41 @@
   .marquee { display: inline-block; animation: scrollText 20s linear infinite; }
   @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-  /* Hero Section - Moved Title Up & Removed Top Button */
-  .hero { background: linear-gradient(160deg, #ff6b72 0%, #f45d68 50%, #e84c5c 100%); color: #ffffff; padding: 28px 16px 65px; position: relative; text-align: center; }
-  .nav-links { display: none; justify-content: center; gap: 28px; font-size: 14px; font-weight: 600; margin-bottom: 24px; }
+  /* Hero Section */
+  .hero { background: linear-gradient(160deg, #ff6b72 0%, #f45d68 50%, #e84c5c 100%); color: #ffffff; padding: 16px 16px 65px; position: relative; text-align: center; }
+
+  /* Top Left (EST. 2003) & Top Right (MR. BALU) Bar */
+  .top-owner-bar {
+    max-width: 1100px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-links { display: none; gap: 28px; font-size: 14px; font-weight: 600; }
   .nav-links a { color: #ffffff; }
+  .owner-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+  }
+
   .btn-purple { background: #5e3582; color: #ffffff; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(94,53,130,0.35); transition: 0.2s; border: none; cursor: pointer; font-size: 15px; }
   .btn-purple:hover { background: #472566; transform: translateY(-2px); }
   .btn-white { background: #ffffff; color: #3b0764; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(0,0,0,0.12); font-size: 15px; }
 
   .hero-content { max-width: 780px; margin: 0 auto; }
 
-  /* Main Brand Heading: 20% Larger, Pure White with Black Shadow */
+  /* Main Brand Heading: Pure White with Black Shadow */
   .hero-main-title {
     font-family: 'Cinzel', serif;
     font-size: 46px;
@@ -113,8 +137,8 @@
   /* Location */
   .loc-info p { margin-bottom: 14px; font-size: 15px; color: #374151; }
   .loc-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; margin-bottom: 24px; }
-  .btn-pink-light { background: #fce7f3; color: #be185d; font-weight: 700; padding: 14px 24px; border-radius: 16px; display: inline-block; font-size: 15px; }
-  .map-box { border-radius: 22px; overflow: hidden; height: 260px; border: 1px solid #e5e7eb; }
+  .btn-pink-light { background: #fce7f3; color: #be185d; font-weight: 700; padding: 14px 24px; border-radius: 16px; display: inline-block; font-size: 15px; border: 1px solid #fbcfe8; }
+  .map-box { border-radius: 22px; overflow: hidden; height: 260px; border: 1px solid #e5e7eb; background: #f3f4f6; }
 
   /* Footer & Floating WhatsApp */
   footer { background: #4c266d; color: #ffffff; text-align: center; padding: 28px 16px; font-size: 13px; }
@@ -123,6 +147,7 @@
 
   @media (min-width: 768px) {
     .nav-links { display: flex; }
+    .owner-badge { font-size: 14px; padding: 6px 18px; }
     .hero-main-title { font-size: 64px; }
     .hero-salon-sub { font-size: 32px; }
     .hero-category-sub { font-size: 17px; }
@@ -140,17 +165,21 @@
   <!-- Top Scrolling Offer Bar -->
   <div class="top-bar">
     <div class="marquee">
-      ✨ Welcome to STYLE TRENDZ SALON, Suchitra Road, Quthbullapur | Hair Cut ₹200 • Shave ₹100 • Hair Cut + Shave ₹300 • Head Massage ₹150 | Open Daily: 9:00 AM – 9:30 PM ✨
+      ✨ Welcome to STYLE TRENDZ SALON (Est. 2003), Suchitra Road, Quthbullapur | Hair Cut ₹200 • Shave ₹100 • Hair Cut + Shave ₹300 • Head Massage ₹150 | Open Daily: 9:00 AM – 9:30 PM ✨
     </div>
   </div>
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="nav-links">
-      <a href="#services">Price Menu</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#why-us">Why Us</a>
-      <a href="#contact">Location</a>
+    <div class="top-owner-bar">
+      <span class="owner-badge">EST. 2003</span>
+      <div class="nav-links">
+        <a href="#services">Price Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Location</a>
+      </div>
+      <span class="owner-badge">MR. BALU</span>
     </div>
 
     <div class="hero-content">
@@ -159,12 +188,12 @@
         <span class="hero-salon-sub">SALON</span>
       </h1>
       <span class="hero-category-sub">Men's Hair &amp; Beauty</span>
-      <p>Expert Men's Hair Styling, Precision Grooming &amp; Luxury Beauty Care on Suchitra Road, Quthbullapur, Hyderabad.</p>
+      <p>Trusted Since 2003 • Expert Men's Hair Styling, Precision Grooming &amp; Luxury Beauty Care on Suchitra Road, Quthbullapur, Hyderabad.</p>
       <div class="hero-btns">
         <a href="#booking" class="btn-purple">BOOK APPOINTMENT →</a>
         <a href="#services" class="btn-white">VIEW PRICE MENU</a>
       </div>
-      <img src="shop.jpg" onerror="this.onerror=null;this.src='https://unsplash.com';" alt="STYLE TRENDZ SALON" class="hero-img">
+      <img src="shop.jpg" onerror="this.onerror=null;this.src='https://pexels.com';" alt="STYLE TRENDZ SALON" class="hero-img">
     </div>
 
     <div class="curve-bottom"></div>
@@ -174,7 +203,7 @@
   <section id="why-us" class="container">
     <div class="sec-head">
       <h2 class="sec-title">Why Choose US?</h2>
-      <p class="sec-sub">Trusted men's hair &amp; beauty care on Suchitra Road, Quthbullapur</p>
+      <p class="sec-sub">23+ Years of Trusted Grooming Excellence (Est. 2003) by Mr. Balu</p>
     </div>
     <div class="grid-4">
       <div class="feature-card">
@@ -270,27 +299,27 @@
     </div>
     <div class="gallery-grid">
       <div class="gallery-item">
-        <img src="shop.jpg" onerror="this.onerror=null;this.src='https://unsplash.com';" alt="Salon Interior">
+        <img src="shop.jpg" onerror="this.onerror=null;this.src='https://pexels.com';" alt="Salon Interior">
         <div class="gallery-label">Salon Interior</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Haircut Styling">
+        <img src="https://pexels.com" alt="Haircut Styling">
         <div class="gallery-label">Haircut Styling</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Shave & Grooming">
+        <img src="https://pexels.com" alt="Shave & Grooming">
         <div class="gallery-label">Shave &amp; Grooming</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Luxury Facials">
+        <img src="https://pexels.com" alt="Luxury Facials">
         <div class="gallery-label">Luxury Facials</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Head Massage">
+        <img src="https://pexels.com" alt="Head Massage">
         <div class="gallery-label">Head Massage</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Men's Grooming">
+        <img src="https://pexels.com" alt="Men's Grooming">
         <div class="gallery-label">Men's Grooming</div>
       </div>
     </div>
@@ -347,12 +376,13 @@
     <div class="loc-grid">
       <div class="loc-info">
         <h2 class="sec-title" style="margin-bottom: 16px;">Visit STYLE TRENDZ SALON</h2>
+        <p><strong>👤 Stylist / Owner:</strong> Mr. Balu (Est. 2003)</p>
         <p><strong>📍 Address:</strong> Plot No 8-16/1, Jayaram Nagar, Opposite Hanuman Temple, Near Ratnadeep Supermarket, Suchitra Road, Quthbullapur, Hyderabad - 500055</p>
         <p><strong>📞 Phone / WhatsApp:</strong> <a href="tel:+919848208059" style="color:#4c266d; font-weight:700;">+91 98482 08059</a></p>
         <p><strong>🕒 Timings:</strong> Open Daily: 9:00 AM – 9:30 PM</p>
         <div class="loc-btns">
-          <a href="https://google.com" target="_blank" class="btn-purple">Open in Google Maps</a>
-          <a href="tel:+919848208059" class="btn-pink-light">Call Now</a>
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-purple">📍 Open in Google Maps</a>
+          <a href="tel:+919848208059" class="btn-pink-light">📞 Call Now: 98482 08059</a>
         </div>
       </div>
       <div class="map-box">
@@ -364,11 +394,11 @@
   <!-- Footer -->
   <footer>
     <strong>STYLE TRENDZ SALON</strong>
-    <span>© 2026 STYLE TRENDZ SALON, Quthbullapur, Hyderabad. All rights reserved.</span>
+    <span>Est. 2003 • Mr. Balu • Quthbullapur, Hyderabad. All rights reserved.</span>
   </footer>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me." target="_blank" aria-label="WhatsApp" class="wa-float">
+  <a href="https://wa.me." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="wa-float">
     💬
   </a>
 
@@ -381,7 +411,7 @@
       var date = document.getElementById('custDate').value;
       var time = document.getElementById('custTime').value;
 
-      var message = "Hello STYLE TRENDZ SALON! I would like to book an appointment:%0A%0A" +
+      var message = "Hello Mr. Balu (STYLE TRENDZ SALON)! I would like to book an appointment:%0A%0A" +
                     "*Name:* " + encodeURIComponent(name) + "%0A" +
                     "*Phone:* " + encodeURIComponent(phone) + "%0A" +
                     "*Service:* " + encodeURIComponent(service) + "%0A" +
