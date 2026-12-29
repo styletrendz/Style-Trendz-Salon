@@ -140,10 +140,30 @@
   .btn-pink-light { background: #fce7f3; color: #be185d; font-weight: 700; padding: 14px 24px; border-radius: 16px; display: inline-block; font-size: 15px; border: 1px solid #fbcfe8; }
   .map-box { border-radius: 22px; overflow: hidden; height: 260px; border: 1px solid #e5e7eb; background: #f3f4f6; }
 
-  /* Footer & Floating WhatsApp */
-  footer { background: #4c266d; color: #ffffff; text-align: center; padding: 28px 16px; font-size: 13px; }
+  /* Footer */
+  footer { background: #4c266d; color: #ffffff; text-align: center; padding: 28px 16px 88px; font-size: 13px; }
   footer strong { font-family: 'Cinzel', serif; font-size: 19px; display: block; margin-bottom: 4px; letter-spacing: 1px; color: #ffffff; text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9); }
-  .wa-float { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #ffffff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 10px 25px rgba(34,197,94,0.45); z-index: 99; }
+
+  /* Floating WhatsApp Action Button with Official SVG Icon */
+  .wa-float-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45);
+    z-index: 999;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+  }
+  .wa-float-btn:hover { background: #1ebe5d; transform: scale(1.04); }
 
   @media (min-width: 768px) {
     .nav-links { display: flex; }
@@ -381,12 +401,12 @@
         <p><strong>📞 Phone / WhatsApp:</strong> <a href="tel:+919848208059" style="color:#4c266d; font-weight:700;">+91 98482 08059</a></p>
         <p><strong>🕒 Timings:</strong> Open Daily: 9:00 AM – 9:30 PM</p>
         <div class="loc-btns">
-          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-purple">📍 Open in Google Maps</a>
+          <button type="button" onclick="openSalonMap()" class="btn-purple">📍 Open in Google Maps</button>
           <a href="tel:+919848208059" class="btn-pink-light">📞 Call Now: 98482 08059</a>
         </div>
       </div>
       <div class="map-box">
-        <iframe src="https://google.com" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        <iframe id="salonMapFrame" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
       </div>
     </div>
   </section>
@@ -397,28 +417,51 @@
     <span>Est. 2003 • Mr. Balu • Quthbullapur, Hyderabad. All rights reserved.</span>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="wa-float">
-    💬
-  </a>
+  <!-- Floating WhatsApp Action Button with Official WhatsApp SVG Icon -->
+  <button type="button" onclick="openQuickWhatsApp()" aria-label="Chat on WhatsApp" class="wa-float-btn">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="white" xmlns="http://w3.org">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.774-1.776a12.74 12.74 0 0 0 6.13 1.566h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.634-3.75-9.052A12.716 12.716 0 0 0 16.004 3.2zm0 23.43h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.02 1.054 1.074-3.92-.252-.402a10.606 10.606 0 0 1-1.628-5.65c0-5.862 4.77-10.632 10.634-10.632 2.84 0 5.51 1.106 7.516 3.114a10.562 10.562 0 0 1 3.114 7.52c0 5.864-4.77 10.628-10.636 10.628zm5.834-7.96c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.33 1.356.526 1.82.674.766.244 1.462.21 2.012.128.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </button>
 
   <script>
-    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+    var SALON_PHONE = "91" + "9848208059";
+    var SALON_QUERY = "STYLE+TRENDZ+SALON+Suchitra+Road+Quthbullapur+Hyderabad";
+
+    // Load Embedded Google Map safely
+    document.getElementById("salonMapFrame").src = "https://google.com" + SALON_QUERY + "&t=&z=15&ie=UTF8&iwloc=&output=embed";
+
+    // Open Google Maps App / Browser
+    function openSalonMap() {
+      var mapUrl = "https://google.com" + SALON_QUERY;
+      window.location.href = mapUrl;
+    }
+
+    // Floating WhatsApp Quick Chat
+    function openQuickWhatsApp() {
+      var quickText = encodeURIComponent("Hello Mr. Balu (STYLE TRENDZ SALON)! I would like to book an appointment.");
+      window.location.href = "https://whatsapp.com" + SALON_PHONE + "&text=" + quickText;
+    }
+
+    // Appointment Form Submission to WhatsApp
+    document.getElementById("whatsappForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      var name = document.getElementById('custName').value.trim();
-      var phone = document.getElementById('custPhone').value.trim();
-      var service = document.getElementById('custService').value;
-      var date = document.getElementById('custDate').value;
-      var time = document.getElementById('custTime').value;
+      var name = document.getElementById("custName").value.trim();
+      var phone = document.getElementById("custPhone").value.trim();
+      var service = document.getElementById("custService").value;
+      var date = document.getElementById("custDate").value;
+      var time = document.getElementById("custTime").value;
 
-      var message = "Hello Mr. Balu (STYLE TRENDZ SALON)! I would like to book an appointment:%0A%0A" +
-                    "*Name:* " + encodeURIComponent(name) + "%0A" +
-                    "*Phone:* " + encodeURIComponent(phone) + "%0A" +
-                    "*Service:* " + encodeURIComponent(service) + "%0A" +
-                    "*Date:* " + encodeURIComponent(date) + "%0A" +
-                    "*Time:* " + encodeURIComponent(time);
+      var rawMsg = "Hello Mr. Balu (STYLE TRENDZ SALON)! I would like to book an appointment:\n\n" +
+                   "*Name:* " + name + "\n" +
+                   "*Phone:* " + phone + "\n" +
+                   "*Service:* " + service + "\n" +
+                   "*Date:* " + date + "\n" +
+                   "*Time:* " + time;
 
-      window.open("https://wa.me" + message, "_blank");
+      var waUrl = "https://whatsapp.com" + SALON_PHONE + "&text=" + encodeURIComponent(rawMsg);
+      window.location.href = waUrl;
     });
   </script>
 </body>
