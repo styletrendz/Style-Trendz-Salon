@@ -1,420 +1,362 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STYLE TRENDZ SALON | Unisex Hair & Beauty Salon in Quthbullapur, Hyderabad</title>
-    <meta name="description" content="STYLE TRENDZ SALON on Suchitra Road, Quthbullapur, Hyderabad. Hair Cut ₹200, Shave ₹100, Hair Cut + Shave ₹300, Head Massage ₹150, and luxury facials.">
-    <script src="https://tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <style>
-        @import url('https://googleapis.com');
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #ffffff;
-            color: #1f2937;
-        }
-        .hero-gradient {
-            background: linear-gradient(160deg, #ff6b72 0%, #f45d68 45%, #e84c5c 100%);
-        }
-        .purple-btn {
-            background-color: #5e3582;
-        }
-        .purple-btn:hover {
-            background-color: #4a2868;
-        }
-        .purple-bar {
-            background-color: #4c266d;
-        }
-        @keyframes marquee {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
-        .animate-marquee {
-            display: inline-block;
-            white-space: nowrap;
-            animation: marquee 18s linear infinite;
-        }
-    </style>
-</head>
-<body class="antialiased selection:bg-pink-500 selection:text-white">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE TRENDZ SALON | Unisex Hair & Beauty Salon in Quthbullapur, Hyderabad</title>
+<style>
+  @import url('https://googleapis.com');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: #ffffff; color: #1f2937; line-height: 1.5; }
+  a { text-decoration: none; }
 
-    <!-- Top Purple Scrolling Announcement Bar -->
-    <div class="purple-bar text-white text-xs sm:text-sm py-2 overflow-hidden font-medium">
-        <div class="animate-marquee">
-            ✨ Welcome to STYLE TRENDZ SALON, Suchitra Road, Quthbullapur | Hair Cut ₹200 • Shave ₹100 • Hair Cut + Shave ₹300 • Head Massage ₹150 | Open Daily: 9:00 AM – 9:30 PM ✨
-        </div>
+  /* Top Announcement Bar */
+  .top-bar { background: #4c266d; color: #ffffff; font-size: 13px; padding: 8px 12px; overflow: hidden; white-space: nowrap; font-weight: 500; }
+  .marquee { display: inline-block; animation: scrollText 18s linear infinite; }
+  @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+  /* Hero Section */
+  .hero { background: linear-gradient(160deg, #ff6b72 0%, #f45d68 50%, #e84c5c 100%); color: #ffffff; padding: 18px 16px 65px; position: relative; text-align: center; }
+  .nav { max-width: 1100px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; }
+  .brand-title { font-size: 28px; font-weight: 800; color: #ffffff; line-height: 1; display: block; }
+  .brand-title span { color: #fde047; }
+  .brand-sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+  .nav-links { display: none; gap: 24px; font-size: 14px; font-weight: 500; }
+  .nav-links a { color: #ffffff; }
+  .btn-purple { background: #5e3582; color: #ffffff; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(94,53,130,0.35); transition: 0.2s; border: none; cursor: pointer; font-size: 15px; }
+  .btn-purple:hover { background: #472566; transform: translateY(-2px); }
+  .btn-white { background: #ffffff; color: #3b0764; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(0,0,0,0.12); font-size: 15px; }
+
+  .hero-content { max-width: 720px; margin: 0 auto; }
+  .hero h1 { font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+  .hero h1 span { color: #fde047; display: block; }
+  .hero p { font-size: 15px; color: rgba(255,255,255,0.95); margin-bottom: 26px; }
+  .hero-btns { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 0 auto 28px; }
+  .hero-img { width: 100%; max-width: 420px; height: 220px; object-fit: cover; border-radius: 24px; border: 4px solid rgba(255,255,255,0.45); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+  .curve-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 34px; background: #ffffff; border-radius: 36px 36px 0 0; }
+
+  /* Sections */
+  .container { max-width: 1100px; margin: 0 auto; padding: 48px 16px; }
+  .sec-head { text-align: center; margin-bottom: 32px; }
+  .sec-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #db2777; }
+  .sec-title { font-size: 28px; font-weight: 800; color: #3b0764; margin-top: 4px; }
+  .sec-sub { font-size: 14px; color: #6b7280; margin-top: 4px; }
+
+  /* Why Choose Us */
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .feature-card { background: #fdf2f8; border: 1px solid #fce7f3; border-radius: 22px; padding: 20px 14px; text-align: center; }
+  .feature-card.purple { background: #faf5ff; border-color: #f3e8ff; }
+  .icon-box { width: 46px; height: 46px; border-radius: 14px; background: #ec4899; color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-weight: 700; }
+  .feature-card.purple .icon-box { background: #6b21a8; }
+  .feature-card h3 { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 4px; }
+  .feature-card p { font-size: 12px; color: #4b5563; }
+
+  /* Price Menu */
+  .bg-soft { background: #f9fafb; }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .price-card { background: #ffffff; border-radius: 24px; padding: 24px; border: 1px solid #fce7f3; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+  .price-card h3 { font-size: 20px; font-weight: 700; color: #581c87; margin-bottom: 16px; border-bottom: 2px solid #fdf2f8; padding-bottom: 10px; }
+  .price-list { list-style: none; }
+  .price-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-size: 15px; }
+  .price-list li:last-child { border-bottom: none; }
+  .price-val { font-weight: 700; color: #db2777; font-size: 16px; }
+
+  /* Gallery */
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery-item { position: relative; border-radius: 18px; overflow: hidden; height: 170px; background: #fdf2f8; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.75)); color: #fff; font-size: 12px; font-weight: 600; padding: 16px 10px 8px; }
+
+  /* Booking Form */
+  .booking-wrap { background: #fdf2f8; padding: 48px 16px; }
+  .booking-box { max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 28px; padding: 28px 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.06); border: 1px solid #fbcfe8; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #6b7280; margin-bottom: 6px; }
+  .form-control { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #e5e7eb; background: #f9fafb; font-size: 15px; font-family: inherit; color: #111827; }
+  .form-control:focus { outline: none; border-color: #ec4899; background: #ffffff; }
+
+  /* Location */
+  .loc-info p { margin-bottom: 14px; font-size: 15px; color: #374151; }
+  .loc-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; margin-bottom: 24px; }
+  .btn-pink-light { background: #fce7f3; color: #be185d; font-weight: 700; padding: 14px 24px; border-radius: 16px; display: inline-block; font-size: 15px; }
+  .map-box { border-radius: 22px; overflow: hidden; height: 260px; border: 1px solid #e5e7eb; }
+
+  /* Footer & Floating WhatsApp */
+  footer { background: #4c266d; color: #ffffff; text-align: center; padding: 28px 16px; font-size: 13px; }
+  footer strong { font-size: 18px; display: block; margin-bottom: 4px; }
+  .wa-float { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: #ffffff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 10px 25px rgba(34,197,94,0.45); z-index: 99; }
+
+  @media (min-width: 768px) {
+    .nav-links { display: flex; }
+    .hero h1 { font-size: 46px; }
+    .hero-btns { flex-direction: row; max-width: 520px; justify-content: center; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-item { height: 230px; }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Scrolling Offer Bar -->
+  <div class="top-bar">
+    <div class="marquee">
+      ✨ Welcome to STYLE TRENDZ SALON, Suchitra Road, Quthbullapur | Hair Cut ₹200 • Shave ₹100 • Hair Cut + Shave ₹300 • Head Massage ₹150 | Open Daily: 9:00 AM – 9:30 PM ✨
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="nav">
+      <div>
+        <a href="#" class="brand-title">style <span>trendz</span></a>
+        <span class="brand-sub">Unisex Hair & Beauty Salon</span>
+      </div>
+      <div class="nav-links">
+        <a href="#services">Price Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Location</a>
+      </div>
+      <a href="#booking" class="btn-purple" style="padding: 10px 20px; font-size: 13px;">Book Now →</a>
     </div>
 
-    <!-- Hero Section (Clean Naturals Style without middle cards) -->
-    <section class="hero-gradient text-white relative overflow-hidden pb-16">
-        <!-- Header Navigation -->
-        <header class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
-            <a href="#services" class="text-white text-2xl sm:hidden">
-                <i class="fa-solid fa-bars"></i>
-            </a>
-            <div class="text-center sm:text-left mx-auto sm:mx-0">
-                <a href="#" class="text-2xl sm:text-3xl font-extrabold tracking-tight block leading-none">
-                    style <span class="text-yellow-300">trendz</span>
-                </a>
-                <span class="text-[11px] sm:text-xs tracking-widest uppercase text-white/90 font-medium">
-                    Unisex Hair & Beauty Salon
-                </span>
-            </div>
-            <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-white/95">
-                <a href="#services" class="hover:text-yellow-300 transition">Price Menu</a>
-                <a href="#gallery" class="hover:text-yellow-300 transition">Gallery</a>
-                <a href="#why-us" class="hover:text-yellow-300 transition">Why Us</a>
-                <a href="#contact" class="hover:text-yellow-300 transition">Location</a>
-            </nav>
-            <a href="#booking" class="hidden sm:inline-block purple-btn text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg transition">
-                Book Now →
-            </a>
-        </header>
+    <div class="hero-content">
+      <h1>Transform Your Look at <span>STYLE TRENDZ SALON</span></h1>
+      <p>Expert Hair Styling, Precision Grooming & Luxury Beauty Care on Suchitra Road, Quthbullapur, Hyderabad.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-purple">BOOK APPOINTMENT →</a>
+        <a href="#services" class="btn-white">VIEW PRICE MENU</a>
+      </div>
+      <img src="https://unsplash.com" alt="STYLE TRENDZ SALON" class="hero-img">
+    </div>
 
-        <!-- Main Hero Content -->
-        <div class="max-w-4xl mx-auto px-4 pt-6 pb-8 text-center relative z-10">
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">
-                Transform Your Look at <span class="text-yellow-300 block sm:inline">STYLE TRENDZ SALON</span>
-            </h1>
-            <p class="text-sm sm:text-lg text-white/95 font-medium mb-8 max-w-xl mx-auto">
-                Expert Hair Styling, Precision Grooming & Luxury Beauty Care on Suchitra Road, Quthbullapur.
-            </p>
+    <div class="curve-bottom"></div>
+  </section>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-                <a href="#booking" class="w-full sm:w-auto purple-btn text-white font-bold text-base sm:text-lg px-10 py-4 rounded-2xl shadow-xl transition transform hover:scale-105">
-                    BOOK APPOINTMENT →
-                </a>
-                <a href="#services" class="w-full sm:w-auto bg-white text-purple-950 font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg hover:bg-gray-100 transition">
-                    VIEW PRICE MENU
-                </a>
-            </div>
+  <!-- Why Choose Us -->
+  <section id="why-us" class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Why Choose US?</h2>
+      <p class="sec-sub">Trusted hair & beauty care on Suchitra Road, Quthbullapur</p>
+    </div>
+    <div class="grid-4">
+      <div class="feature-card">
+        <div class="icon-box">✂</div>
+        <h3>Expert Stylists</h3>
+        <p>Modern haircuts & personalized grooming</p>
+      </div>
+      <div class="feature-card purple">
+        <div class="icon-box">✓</div>
+        <h3>100% Hygienic</h3>
+        <p>Sanitized tools & clean stations</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-box">✦</div>
+        <h3>Branded Care</h3>
+        <p>Skin-safe O², Aroma & Gold facials</p>
+      </div>
+      <div class="feature-card purple">
+        <div class="icon-box">₹</div>
+        <h3>Best Prices</h3>
+        <p>Affordable daily & combo rates</p>
+      </div>
+    </div>
+  </section>
 
-            <!-- Salon Visual Banner -->
-            <div class="max-w-md mx-auto">
-                <img src="https://unsplash.com" alt="STYLE TRENDZ SALON Styling" class="w-full h-56 sm:h-64 object-cover rounded-3xl border-4 border-white/40 shadow-2xl">
-            </div>
+  <!-- Complete Price Menu -->
+  <section id="services" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Rate Card</span>
+        <h2 class="sec-title">Our Complete Price Menu</h2>
+      </div>
+
+      <div class="grid-2">
+        <!-- Hair & Grooming -->
+        <div class="price-card">
+          <h3>✂ Hair & Grooming</h3>
+          <ul class="price-list">
+            <li><span>Hair Cut</span><span class="price-val">₹200</span></li>
+            <li><span>Shave</span><span class="price-val">₹100</span></li>
+            <li><span>Hair Cut + Shave</span><span class="price-val">₹300</span></li>
+            <li><span>Head Massage</span><span class="price-val">₹150</span></li>
+          </ul>
         </div>
 
-        <!-- Bottom White Curved Sheet Transition -->
-        <div class="absolute bottom-0 left-0 right-0 h-10 bg-white rounded-t-[2.5rem]"></div>
-    </section>
-
-    <!-- Why Choose Us Section -->
-    <section id="why-us" class="py-10 px-4 max-w-6xl mx-auto text-center">
-        <h2 class="text-3xl sm:text-4xl font-bold text-purple-950 mb-3">Why Choose US?</h2>
-        <p class="text-gray-500 text-sm sm:text-base mb-10">Trusted hair & beauty care on Suchitra Road, Quthbullapur</p>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="p-6 rounded-3xl bg-pink-50/70 border border-pink-100">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-pink-500 text-white flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-scissors"></i>
-                </div>
-                <h3 class="text-lg font-bold text-gray-900">Expert Stylists</h3>
-                <p class="text-xs sm:text-sm text-gray-600 mt-1">Modern cuts & personalized grooming</p>
-            </div>
-
-            <div class="p-6 rounded-3xl bg-purple-50/70 border border-purple-100">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-purple-700 text-white flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-shield-heart"></i>
-                </div>
-                <h3 class="text-lg font-bold text-gray-900">100% Hygienic</h3>
-                <p class="text-xs sm:text-sm text-gray-600 mt-1">Sanitized tools & clean stations</p>
-            </div>
-
-            <div class="p-6 rounded-3xl bg-pink-50/70 border border-pink-100">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-pink-500 text-white flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-spa"></i>
-                </div>
-                <h3 class="text-lg font-bold text-gray-900">Branded Care</h3>
-                <p class="text-xs sm:text-sm text-gray-600 mt-1">Skin-safe O², Aroma & Gold facials</p>
-            </div>
-
-            <div class="p-6 rounded-3xl bg-purple-50/70 border border-purple-100">
-                <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-purple-700 text-white flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-tags"></i>
-                </div>
-                <h3 class="text-lg font-bold text-gray-900">Best Prices</h3>
-                <p class="text-xs sm:text-sm text-gray-600 mt-1">Affordable daily & combo rates</p>
-            </div>
+        <!-- Facials -->
+        <div class="price-card">
+          <h3>✦ Facials</h3>
+          <ul class="price-list">
+            <li><span>O² Facial</span><span class="price-val">₹1,500</span></li>
+            <li><span>Aroma Facial</span><span class="price-val">₹1,200</span></li>
+            <li><span>Gold Facial</span><span class="price-val">₹850</span></li>
+            <li><span>Fruit Facial</span><span class="price-val">₹700</span></li>
+            <li><span>Charcoal Mask</span><span class="price-val">₹500</span></li>
+            <li><span>Tan Removal</span><span class="price-val">₹400</span></li>
+          </ul>
         </div>
-    </section>
 
-    <!-- Full Services & Price Menu -->
-    <section id="services" class="py-16 px-4 bg-gray-50">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-pink-600">Rate Card</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-purple-950 mt-1">Our Complete Price Menu</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Hair & Grooming -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-pink-100">
-                    <h3 class="text-xl font-bold text-purple-900 mb-5 flex items-center gap-2">
-                        <i class="fa-solid fa-scissors text-pink-500"></i> Hair & Grooming
-                    </h3>
-                    <ul class="space-y-3.5 text-sm sm:text-base">
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Hair Cut</span>
-                            <span class="font-bold text-pink-600">₹200</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Shave</span>
-                            <span class="font-bold text-pink-600">₹100</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Hair Cut + Shave</span>
-                            <span class="font-bold text-pink-600">₹300</span>
-                        </li>
-                        <li class="flex justify-between">
-                            <span class="text-gray-700 font-medium">Head Massage</span>
-                            <span class="font-bold text-pink-600">₹150</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Facials -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-pink-100">
-                    <h3 class="text-xl font-bold text-purple-900 mb-5 flex items-center gap-2">
-                        <i class="fa-solid fa-spa text-pink-500"></i> Facials
-                    </h3>
-                    <ul class="space-y-3.5 text-sm sm:text-base">
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">O² Facial</span>
-                            <span class="font-bold text-pink-600">₹1,500</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Aroma Facial</span>
-                            <span class="font-bold text-pink-600">₹1,200</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Gold Facial</span>
-                            <span class="font-bold text-pink-600">₹850</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Fruit Facial</span>
-                            <span class="font-bold text-pink-600">₹700</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Charcoal Mask</span>
-                            <span class="font-bold text-pink-600">₹500</span>
-                        </li>
-                        <li class="flex justify-between">
-                            <span class="text-gray-700 font-medium">Tan Removal</span>
-                            <span class="font-bold text-pink-600">₹400</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Facial Combos -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-pink-100">
-                    <h3 class="text-xl font-bold text-purple-900 mb-5 flex items-center gap-2">
-                        <i class="fa-solid fa-wand-magic-sparkles text-pink-500"></i> Facial Combo Services
-                    </h3>
-                    <ul class="space-y-3.5 text-sm sm:text-base">
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Tan + O² Facial</span>
-                            <span class="font-bold text-pink-600">₹1,800</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Tan + Aroma Facial</span>
-                            <span class="font-bold text-pink-600">₹1,500</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2.5">
-                            <span class="text-gray-700 font-medium">Tan + Gold Facial</span>
-                            <span class="font-bold text-pink-600">₹1,150</span>
-                        </li>
-                        <li class="flex justify-between">
-                            <span class="text-gray-700 font-medium">Tan + Fruit Facial</span>
-                            <span class="font-bold text-pink-600">₹1,000</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Skincare & Cleanup -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-pink-100">
-                    <h3 class="text-xl font-bold text-purple-900 mb-5 flex items-center gap-2">
-                        <i class="fa-solid fa-leaf text-pink-500"></i> Skincare & Cleanup
-                    </h3>
-                    <ul class="space-y-3 text-sm sm:text-base">
-                        <li class="flex justify-between border-b border-gray-100 pb-2">
-                            <span class="text-gray-700 font-medium">Tan + Gold Scrub</span>
-                            <span class="font-bold text-pink-600">₹700</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2">
-                            <span class="text-gray-700 font-medium">Tan + Fruit Scrub</span>
-                            <span class="font-bold text-pink-600">₹650</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2">
-                            <span class="text-gray-700 font-medium">Tan + Gold Massage</span>
-                            <span class="font-bold text-pink-600">₹550</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2">
-                            <span class="text-gray-700 font-medium">Tan + Fruit Massage</span>
-                            <span class="font-bold text-pink-600">₹500</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2">
-                            <span class="text-gray-700 font-medium">Gold Scrub</span>
-                            <span class="font-bold text-pink-600">₹400</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2">
-                            <span class="text-gray-700 font-medium">Fruit Scrub</span>
-                            <span class="font-bold text-pink-600">₹350</span>
-                        </li>
-                        <li class="flex justify-between border-b border-gray-100 pb-2">
-                            <span class="text-gray-700 font-medium">Face Cleanup</span>
-                            <span class="font-bold text-pink-600">₹150</span>
-                        </li>
-                        <li class="flex justify-between">
-                            <span class="text-gray-700 font-medium">Face Wash</span>
-                            <span class="font-bold text-pink-600">₹70</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+        <!-- Facial Combos -->
+        <div class="price-card">
+          <h3>★ Facial Combo Services</h3>
+          <ul class="price-list">
+            <li><span>Tan + O² Facial</span><span class="price-val">₹1,800</span></li>
+            <li><span>Tan + Aroma Facial</span><span class="price-val">₹1,500</span></li>
+            <li><span>Tan + Gold Facial</span><span class="price-val">₹1,150</span></li>
+            <li><span>Tan + Fruit Facial</span><span class="price-val">₹1,000</span></li>
+          </ul>
         </div>
-    </section>
 
-    <!-- Salon Gallery -->
-    <section id="gallery" class="py-16 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-10">
-            <span class="text-xs font-bold uppercase tracking-widest text-pink-600">Our Studio</span>
-            <h2 class="text-3xl font-extrabold text-purple-950 mt-1">Salon Gallery</h2>
+        <!-- Skincare & Cleanup -->
+        <div class="price-card">
+          <h3>❀ Skincare & Cleanup</h3>
+          <ul class="price-list">
+            <li><span>Tan + Gold Scrub</span><span class="price-val">₹700</span></li>
+            <li><span>Tan + Fruit Scrub</span><span class="price-val">₹650</span></li>
+            <li><span>Tan + Gold Massage</span><span class="price-val">₹550</span></li>
+            <li><span>Tan + Fruit Massage</span><span class="price-val">₹500</span></li>
+            <li><span>Gold Scrub</span><span class="price-val">₹400</span></li>
+            <li><span>Fruit Scrub</span><span class="price-val">₹350</span></li>
+            <li><span>Face Cleanup</span><span class="price-val">₹150</span></li>
+            <li><span>Face Wash</span><span class="price-val">₹70</span></li>
+          </ul>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-            <img src="https://unsplash.com" alt="Salon Interior" class="rounded-2xl w-full h-44 sm:h-60 object-cover shadow-md">
-            <img src="https://unsplash.com" alt="Haircut Styling" class="rounded-2xl w-full h-44 sm:h-60 object-cover shadow-md">
-            <img src="https://unsplash.com" alt="Shave & Grooming" class="rounded-2xl w-full h-44 sm:h-60 object-cover shadow-md">
-            <img src="https://unsplash.com" alt="Facial Care" class="rounded-2xl w-full h-44 sm:h-60 object-cover shadow-md">
-            <img src="https://unsplash.com" alt="Head Massage" class="rounded-2xl w-full h-44 sm:h-60 object-cover shadow-md">
-            <img src="https://unsplash.com" alt="Beauty Care" class="rounded-2xl w-full h-44 sm:h-60 object-cover shadow-md">
+      </div>
+    </div>
+  </section>
+
+  <!-- Salon Gallery -->
+  <section id="gallery" class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Our Studio</span>
+      <h2 class="sec-title">Salon Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://unsplash.com" alt="Salon Interior">
+        <div class="gallery-label">Salon Interior</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://unsplash.com" alt="Haircut Styling">
+        <div class="gallery-label">Haircut Styling</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://unsplash.com" alt="Shave & Grooming">
+        <div class="gallery-label">Shave & Grooming</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://unsplash.com" alt="Facial Care">
+        <div class="gallery-label">Luxury Facials</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://unsplash.com" alt="Head Massage">
+        <div class="gallery-label">Head Massage</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://unsplash.com" alt="Beauty Care">
+        <div class="gallery-label">Beauty Care</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Booking Form -->
+  <section id="booking" class="booking-wrap">
+    <div class="booking-box">
+      <div class="sec-head" style="margin-bottom: 22px;">
+        <h2 class="sec-title">Book Your Appointment</h2>
+        <p class="sec-sub">Instant confirmation on WhatsApp (+91 98482 08059)</p>
+      </div>
+      <form id="whatsappForm">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="custName" required placeholder="Enter your name" class="form-control">
         </div>
-    </section>
-
-    <!-- Appointment Booking Form -->
-    <section id="booking" class="py-16 px-4 bg-pink-50/60">
-        <div class="max-w-2xl mx-auto bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-pink-100">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-extrabold text-purple-950">Book Your Appointment</h2>
-                <p class="text-sm text-gray-500 mt-1">Instant confirmation on WhatsApp (+91 98482 08059)</p>
-            </div>
-            <form id="whatsappForm" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Your Name *</label>
-                    <input type="text" id="custName" required placeholder="Enter your name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-pink-500">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Phone Number *</label>
-                        <input type="tel" id="custPhone" required placeholder="9876543210" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-pink-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Select Service *</label>
-                        <select id="custService" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-pink-500">
-                            <option value="Hair Cut (₹200)">Hair Cut (₹200)</option>
-                            <option value="Shave (₹100)">Shave (₹100)</option>
-                            <option value="Hair Cut + Shave (₹300)">Hair Cut + Shave (₹300)</option>
-                            <option value="Head Massage (₹150)">Head Massage (₹150)</option>
-                            <option value="O2 Facial (₹1,500)">O² Facial (₹1,500)</option>
-                            <option value="Aroma Facial (₹1,200)">Aroma Facial (₹1,200)</option>
-                            <option value="Gold Facial (₹850)">Gold Facial (₹850)</option>
-                            <option value="Fruit Facial (₹700)">Fruit Facial (₹700)</option>
-                            <option value="Tan + Facial Combo">Tan + Facial Combo</option>
-                            <option value="Skincare / Scrub / Cleanup">Skincare / Scrub / Cleanup</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Preferred Date *</label>
-                        <input type="date" id="custDate" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-pink-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Preferred Time *</label>
-                        <input type="time" id="custTime" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-pink-500">
-                    </div>
-                </div>
-                <button type="submit" class="w-full purple-btn text-white font-bold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-base mt-2">
-                    <i class="fa-brands fa-whatsapp text-xl"></i> BOOK ON WHATSAPP →
-                </button>
-            </form>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="custPhone" required placeholder="9876543210" class="form-control">
         </div>
-    </section>
-
-    <!-- Contact & Location -->
-    <section id="contact" class="py-16 px-4 max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div>
-                <h2 class="text-3xl font-extrabold text-purple-950 mb-5">Visit STYLE TRENDZ SALON</h2>
-                <div class="space-y-4 text-gray-700 text-sm sm:text-base">
-                    <p class="flex items-start gap-3">
-                        <i class="fa-solid fa-location-dot text-pink-600 text-xl mt-1"></i>
-                        <span>Plot No 8-16/1, Jayaram Nagar, Opposite Hanuman Temple, Near Ratnadeep Supermarket, Suchitra Road, Quthbullapur, Hyderabad - 500055</span>
-                    </p>
-                    <p class="flex items-center gap-3">
-                        <i class="fa-solid fa-phone text-pink-600 text-xl"></i>
-                        <a href="tel:+919848208059" class="font-bold text-purple-950">+91 98482 08059</a>
-                    </p>
-                    <p class="flex items-center gap-3">
-                        <i class="fa-regular fa-clock text-pink-600 text-xl"></i>
-                        <span>Open Daily: 9:00 AM – 9:30 PM</span>
-                    </p>
-                </div>
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="https://google.com" target="_blank" class="purple-btn text-white px-6 py-3 rounded-full text-sm font-semibold shadow-md">
-                        Open in Google Maps
-                    </a>
-                    <a href="tel:+919848208059" class="bg-pink-100 text-pink-700 px-6 py-3 rounded-full text-sm font-bold hover:bg-pink-200 transition">
-                        Call Now
-                    </a>
-                </div>
-            </div>
-            <div class="rounded-3xl overflow-hidden shadow-lg border border-gray-200 h-72">
-                <iframe 
-                    src="https://google.com" 
-                    width="100%" 
-                    height="100%" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
+        <div class="form-group">
+          <label>Select Service *</label>
+          <select id="custService" class="form-control">
+            <option value="Hair Cut (₹200)">Hair Cut (₹200)</option>
+            <option value="Shave (₹100)">Shave (₹100)</option>
+            <option value="Hair Cut + Shave (₹300)">Hair Cut + Shave (₹300)</option>
+            <option value="Head Massage (₹150)">Head Massage (₹150)</option>
+            <option value="O2 Facial (₹1,500)">O² Facial (₹1,500)</option>
+            <option value="Aroma Facial (₹1,200)">Aroma Facial (₹1,200)</option>
+            <option value="Gold Facial (₹850)">Gold Facial (₹850)</option>
+            <option value="Fruit Facial (₹700)">Fruit Facial (₹700)</option>
+            <option value="Tan + Facial Combo">Tan + Facial Combo</option>
+            <option value="Skincare / Scrub / Cleanup">Skincare / Scrub / Cleanup</option>
+          </select>
         </div>
-    </section>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" id="custDate" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Preferred Time *</label>
+          <input type="time" id="custTime" required class="form-control">
+        </div>
+        <button type="submit" class="btn-purple" style="width: 100%; margin-top: 8px;">
+          BOOK ON WHATSAPP →
+        </button>
+      </form>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="purple-bar text-white py-8 px-4 text-center text-xs sm:text-sm">
-        <p class="text-lg font-extrabold tracking-wide mb-1">STYLE TRENDZ SALON</p>
-        <p class="text-white/80">© 2026 STYLE TRENDZ SALON, Quthbullapur, Hyderabad. All rights reserved.</p>
-    </footer>
+  <!-- Contact & Location -->
+  <section id="contact" class="container">
+    <div class="loc-grid">
+      <div class="loc-info">
+        <h2 class="sec-title" style="margin-bottom: 16px;">Visit STYLE TRENDZ SALON</h2>
+        <p><strong>📍 Address:</strong> Plot No 8-16/1, Jayaram Nagar, Opposite Hanuman Temple, Near Ratnadeep Supermarket, Suchitra Road, Quthbullapur, Hyderabad - 500055</p>
+        <p><strong>📞 Phone / WhatsApp:</strong> <a href="tel:+919848208059" style="color:#4c266d; font-weight:700;">+91 98482 08059</a></p>
+        <p><strong>🕒 Timings:</strong> Open Daily: 9:00 AM – 9:30 PM</p>
+        <div class="loc-btns">
+          <a href="https://google.com" target="_blank" class="btn-purple">Open in Google Maps</a>
+          <a href="tel:+919848208059" class="btn-pink-light">Call Now</a>
+        </div>
+      </div>
+      <div class="map-box">
+        <iframe src="https://google.com" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me." target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition transform hover:scale-110">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
-    </a>
+  <!-- Footer -->
+  <footer>
+    <strong>STYLE TRENDZ SALON</strong>
+    <span>© 2026 STYLE TRENDZ SALON, Quthbullapur, Hyderabad. All rights reserved.</span>
+  </footer>
 
-    <!-- WhatsApp Form Script -->
-    <script>
-        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('custName').value.trim();
-            const phone = document.getElementById('custPhone').value.trim();
-            const service = document.getElementById('custService').value;
-            const date = document.getElementById('custDate').value;
-            const time = document.getElementById('custTime').value;
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me." target="_blank" aria-label="WhatsApp" class="wa-float">
+    💬
+  </a>
 
-            const message = `Hello STYLE TRENDZ SALON! I would like to book an appointment:%0A%0A` +
-                            `*Name:* ${encodeURIComponent(name)}%0A` +
-                            `*Phone:* ${encodeURIComponent(phone)}%0A` +
-                            `*Service:* ${encodeURIComponent(service)}%0A` +
-                            `*Date:* ${encodeURIComponent(date)}%0A` +
-                            `*Time:* ${encodeURIComponent(time)}`;
+  <script>
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('custName').value.trim();
+      var phone = document.getElementById('custPhone').value.trim();
+      var service = document.getElementById('custService').value;
+      var date = document.getElementById('custDate').value;
+      var time = document.getElementById('custTime').value;
 
-            window.open(`https://wa.me{message}`, '_blank');
-        });
-    </script>
+      var message = "Hello STYLE TRENDZ SALON! I would like to book an appointment:%0A%0A" +
+                    "*Name:* " + encodeURIComponent(name) + "%0A" +
+                    "*Phone:* " + encodeURIComponent(phone) + "%0A" +
+                    "*Service:* " + encodeURIComponent(service) + "%0A" +
+                    "*Date:* " + encodeURIComponent(date) + "%0A" +
+                    "*Time:* " + encodeURIComponent(time);
+
+      window.open("https://wa.me" + message, "_blank");
+    });
+  </script>
 </body>
 </html>
