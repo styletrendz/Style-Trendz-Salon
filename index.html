@@ -18,33 +18,32 @@
   .marquee { display: inline-block; animation: scrollText 20s linear infinite; }
   @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-  /* Hero Section */
-  .hero { background: linear-gradient(160deg, #ff6b72 0%, #f45d68 50%, #e84c5c 100%); color: #ffffff; padding: 18px 16px 65px; position: relative; text-align: center; }
-  .nav { max-width: 1100px; margin: 0 auto 20px; display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
-  .nav-links { display: none; gap: 24px; font-size: 14px; font-weight: 500; margin-right: auto; }
+  /* Hero Section - Moved Title Up & Removed Top Button */
+  .hero { background: linear-gradient(160deg, #ff6b72 0%, #f45d68 50%, #e84c5c 100%); color: #ffffff; padding: 28px 16px 65px; position: relative; text-align: center; }
+  .nav-links { display: none; justify-content: center; gap: 28px; font-size: 14px; font-weight: 600; margin-bottom: 24px; }
   .nav-links a { color: #ffffff; }
   .btn-purple { background: #5e3582; color: #ffffff; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(94,53,130,0.35); transition: 0.2s; border: none; cursor: pointer; font-size: 15px; }
   .btn-purple:hover { background: #472566; transform: translateY(-2px); }
   .btn-white { background: #ffffff; color: #3b0764; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(0,0,0,0.12); font-size: 15px; }
 
-  .hero-content { max-width: 760px; margin: 0 auto; }
+  .hero-content { max-width: 780px; margin: 0 auto; }
 
-  /* Main Brand Heading: Pure White with Black Shadow */
+  /* Main Brand Heading: 20% Larger, Pure White with Black Shadow */
   .hero-main-title {
     font-family: 'Cinzel', serif;
-    font-size: 38px;
+    font-size: 46px;
     font-weight: 900;
     color: #ffffff;
     display: block;
     letter-spacing: 1.5px;
-    line-height: 1.15;
+    line-height: 1.12;
     text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95);
   }
 
   /* SALON Sub-heading (50% size): Pure White with Black Shadow */
   .hero-salon-sub {
     font-family: 'Cinzel', serif;
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 800;
     color: #ffffff;
     display: block;
@@ -124,8 +123,8 @@
 
   @media (min-width: 768px) {
     .nav-links { display: flex; }
-    .hero-main-title { font-size: 54px; }
-    .hero-salon-sub { font-size: 27px; }
+    .hero-main-title { font-size: 64px; }
+    .hero-salon-sub { font-size: 32px; }
     .hero-category-sub { font-size: 17px; }
     .hero-btns { flex-direction: row; max-width: 520px; justify-content: center; }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
@@ -147,14 +146,11 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="nav">
-      <div class="nav-links">
-        <a href="#services">Price Menu</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#why-us">Why Us</a>
-        <a href="#contact">Location</a>
-      </div>
-      <a href="#booking" class="btn-purple" style="padding: 10px 18px; font-size: 13px; white-space: nowrap;">Book Now →</a>
+    <div class="nav-links">
+      <a href="#services">Price Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#contact">Location</a>
     </div>
 
     <div class="hero-content">
