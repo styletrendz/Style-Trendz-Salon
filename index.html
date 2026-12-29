@@ -18,31 +18,10 @@
   .marquee { display: inline-block; animation: scrollText 20s linear infinite; }
   @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-  /* Font Switcher Bar */
-  .font-bar { background: #3b0764; color: #fde047; font-size: 12px; padding: 6px 12px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .font-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 3px 10px; border-radius: 12px; font-size: 11px; cursor: pointer; font-weight: 600; }
-  .font-btn.active { background: #fde047; color: #3b0764; border-color: #fde047; }
-
   /* Hero Section */
   .hero { background: linear-gradient(160deg, #ff6b72 0%, #f45d68 50%, #e84c5c 100%); color: #ffffff; padding: 18px 16px 65px; position: relative; text-align: center; }
-  .nav { max-width: 1100px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-
-  /* Top Left Logo: White with Black Shadow */
-  .brand-title {
-    font-family: 'Cinzel', serif;
-    font-size: 24px;
-    font-weight: 900;
-    color: #ffffff !important;
-    line-height: 1.1;
-    display: block;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    text-align: left;
-    text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
-  }
-  .brand-title span { color: #ffffff !important; }
-  .brand-sub { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,0.95); display: block; text-align: left; margin-top: 3px; font-weight: 600; }
-  .nav-links { display: none; gap: 24px; font-size: 14px; font-weight: 500; }
+  .nav { max-width: 1100px; margin: 0 auto 20px; display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
+  .nav-links { display: none; gap: 24px; font-size: 14px; font-weight: 500; margin-right: auto; }
   .nav-links a { color: #ffffff; }
   .btn-purple { background: #5e3582; color: #ffffff; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(94,53,130,0.35); transition: 0.2s; border: none; cursor: pointer; font-size: 15px; }
   .btn-purple:hover { background: #472566; transform: translateY(-2px); }
@@ -50,39 +29,41 @@
 
   .hero-content { max-width: 760px; margin: 0 auto; }
 
-  /* Reduced by 40% */
-  .hero-intro {
-    font-size: 15px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.95);
-    margin-bottom: 4px;
-    letter-spacing: 0.5px;
-    display: block;
-  }
-
   /* Main Brand Heading: Pure White with Black Shadow */
   .hero-main-title {
     font-family: 'Cinzel', serif;
     font-size: 38px;
     font-weight: 900;
-    color: #ffffff !important;
+    color: #ffffff;
     display: block;
     letter-spacing: 1.5px;
     line-height: 1.15;
     text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95);
   }
 
-  /* SALON Sub-heading: 50% size of STYLE TRENDZ, Pure White with Black Shadow */
+  /* SALON Sub-heading (50% size): Pure White with Black Shadow */
   .hero-salon-sub {
     font-family: 'Cinzel', serif;
     font-size: 19px;
     font-weight: 800;
-    color: #ffffff !important;
+    color: #ffffff;
     display: block;
     letter-spacing: 4px;
     margin-top: 2px;
-    margin-bottom: 14px;
     text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
+  }
+
+  /* Men's Hair & Beauty Tagline under Heading */
+  .hero-category-sub {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.7);
   }
 
   .hero p { font-size: 15px; color: rgba(255,255,255,0.95); margin-bottom: 26px; }
@@ -143,10 +124,9 @@
 
   @media (min-width: 768px) {
     .nav-links { display: flex; }
-    .brand-title { font-size: 30px; }
-    .hero-intro { font-size: 18px; }
     .hero-main-title { font-size: 54px; }
     .hero-salon-sub { font-size: 27px; }
+    .hero-category-sub { font-size: 17px; }
     .hero-btns { flex-direction: row; max-width: 520px; justify-content: center; }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
     .grid-2 { grid-template-columns: repeat(2, 1fr); }
@@ -165,21 +145,9 @@
     </div>
   </div>
 
-  <!-- Font Selection Bar -->
-  <div class="font-bar">
-    <span>Font Style:</span>
-    <button class="font-btn active" onclick="setBrandFont('Cinzel', this)">1. Luxury Royal</button>
-    <button class="font-btn" onclick="setBrandFont('Playfair Display', this)">2. Classic Editorial</button>
-    <button class="font-btn" onclick="setBrandFont('Poppins', this)">3. Modern Bold</button>
-  </div>
-
   <!-- Hero Section -->
   <section class="hero">
     <div class="nav">
-      <div>
-        <a href="#" id="logoText" class="brand-title">STYLE <span>TRENDZ</span></a>
-        <span class="brand-sub">Men's Hair & Beauty Salon</span>
-      </div>
       <div class="nav-links">
         <a href="#services">Price Menu</a>
         <a href="#gallery">Gallery</a>
@@ -191,11 +159,11 @@
 
     <div class="hero-content">
       <h1>
-        <span class="hero-intro">Transform Your Look at</span>
-        <span id="heroBrand" class="hero-main-title">STYLE TRENDZ</span>
-        <span id="heroSalon" class="hero-salon-sub">SALON</span>
+        <span class="hero-main-title">STYLE TRENDZ</span>
+        <span class="hero-salon-sub">SALON</span>
       </h1>
-      <p>Expert Men's Hair Styling, Precision Grooming & Luxury Beauty Care on Suchitra Road, Quthbullapur, Hyderabad.</p>
+      <span class="hero-category-sub">Men's Hair &amp; Beauty</span>
+      <p>Expert Men's Hair Styling, Precision Grooming &amp; Luxury Beauty Care on Suchitra Road, Quthbullapur, Hyderabad.</p>
       <div class="hero-btns">
         <a href="#booking" class="btn-purple">BOOK APPOINTMENT →</a>
         <a href="#services" class="btn-white">VIEW PRICE MENU</a>
@@ -210,28 +178,28 @@
   <section id="why-us" class="container">
     <div class="sec-head">
       <h2 class="sec-title">Why Choose US?</h2>
-      <p class="sec-sub">Trusted men's hair & beauty care on Suchitra Road, Quthbullapur</p>
+      <p class="sec-sub">Trusted men's hair &amp; beauty care on Suchitra Road, Quthbullapur</p>
     </div>
     <div class="grid-4">
       <div class="feature-card">
         <div class="icon-box">✂</div>
         <h3>Expert Stylists</h3>
-        <p>Modern haircuts & personalized grooming</p>
+        <p>Modern haircuts &amp; personalized grooming</p>
       </div>
       <div class="feature-card purple">
         <div class="icon-box">✓</div>
         <h3>100% Hygienic</h3>
-        <p>Sanitized tools & clean stations</p>
+        <p>Sanitized tools &amp; clean stations</p>
       </div>
       <div class="feature-card">
         <div class="icon-box">✦</div>
         <h3>Branded Care</h3>
-        <p>Skin-safe O², Aroma & Gold facials</p>
+        <p>Skin-safe O², Aroma &amp; Gold facials</p>
       </div>
       <div class="feature-card purple">
         <div class="icon-box">₹</div>
         <h3>Best Prices</h3>
-        <p>Affordable daily & combo rates</p>
+        <p>Affordable daily &amp; combo rates</p>
       </div>
     </div>
   </section>
@@ -247,7 +215,7 @@
       <div class="grid-2">
         <!-- Hair & Grooming -->
         <div class="price-card">
-          <h3>✂ Hair & Grooming</h3>
+          <h3>✂ Hair &amp; Grooming</h3>
           <ul class="price-list">
             <li><span>Hair Cut</span><span class="price-val">₹200</span></li>
             <li><span>Shave</span><span class="price-val">₹100</span></li>
@@ -282,7 +250,7 @@
 
         <!-- Skincare & Cleanup -->
         <div class="price-card">
-          <h3>❀ Skincare & Cleanup</h3>
+          <h3>❀ Skincare &amp; Cleanup</h3>
           <ul class="price-list">
             <li><span>Tan + Gold Scrub</span><span class="price-val">₹700</span></li>
             <li><span>Tan + Fruit Scrub</span><span class="price-val">₹650</span></li>
@@ -315,7 +283,7 @@
       </div>
       <div class="gallery-item">
         <img src="https://unsplash.com" alt="Shave & Grooming">
-        <div class="gallery-label">Shave & Grooming</div>
+        <div class="gallery-label">Shave &amp; Grooming</div>
       </div>
       <div class="gallery-item">
         <img src="https://unsplash.com" alt="Luxury Facials">
@@ -409,15 +377,6 @@
   </a>
 
   <script>
-    function setBrandFont(fontName, btn) {
-      document.getElementById('logoText').style.fontFamily = "'" + fontName + "', serif";
-      document.getElementById('heroBrand').style.fontFamily = "'" + fontName + "', serif";
-      document.getElementById('heroSalon').style.fontFamily = "'" + fontName + "', serif";
-      var buttons = document.querySelectorAll('.font-btn');
-      buttons.forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-    }
-
     document.getElementById('whatsappForm').addEventListener('submit', function(e) {
       e.preventDefault();
       var name = document.getElementById('custName').value.trim();
