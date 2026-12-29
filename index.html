@@ -26,21 +26,31 @@
   /* Hero Section */
   .hero { background: linear-gradient(160deg, #ff6b72 0%, #f45d68 50%, #e84c5c 100%); color: #ffffff; padding: 18px 16px 65px; position: relative; text-align: center; }
   .nav { max-width: 1100px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .brand-title { font-family: 'Cinzel', serif; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.1; display: block; text-transform: uppercase; letter-spacing: 1.5px; text-align: left; }
+  .brand-title { font-family: 'Cinzel', serif; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.1; display: block; text-transform: uppercase; letter-spacing: 1.5px; text-align: left; text-shadow: 0 2px 6px rgba(0,0,0,0.22); }
   .brand-title span { color: #fde047; }
-  .brand-sub { font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.92); display: block; text-align: left; margin-top: 2px; }
+  .brand-sub { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,0.95); display: block; text-align: left; margin-top: 3px; font-weight: 600; }
   .nav-links { display: none; gap: 24px; font-size: 14px; font-weight: 500; }
   .nav-links a { color: #ffffff; }
   .btn-purple { background: #5e3582; color: #ffffff; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(94,53,130,0.35); transition: 0.2s; border: none; cursor: pointer; font-size: 15px; }
   .btn-purple:hover { background: #472566; transform: translateY(-2px); }
   .btn-white { background: #ffffff; color: #3b0764; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(0,0,0,0.12); font-size: 15px; }
 
-  .hero-content { max-width: 720px; margin: 0 auto; }
-  .hero h1 { font-size: 30px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
-  .hero h1 span { font-family: 'Cinzel', serif; color: #fde047; display: block; letter-spacing: 1px; margin-top: 4px; }
+  .hero-content { max-width: 760px; margin: 0 auto; }
+  .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.25; margin-bottom: 14px; }
+  .hero h1 span {
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: #fde047;
+    display: block;
+    letter-spacing: 1.5px;
+    margin-top: 6px;
+    line-height: 1.15;
+    text-shadow: 0 4px 12px rgba(76, 15, 35, 0.55), 0 2px 4px rgba(0, 0, 0, 0.35);
+  }
   .hero p { font-size: 15px; color: rgba(255,255,255,0.95); margin-bottom: 26px; }
   .hero-btns { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 0 auto 28px; }
-  .hero-img { width: 100%; max-width: 420px; height: 220px; object-fit: cover; border-radius: 24px; border: 4px solid rgba(255,255,255,0.45); box-shadow: 0 15px 30px rgba(0,0,0,0.2); display: block; margin: 0 auto; }
+  .hero-img { width: 100%; max-width: 440px; height: 240px; object-fit: cover; border-radius: 24px; border: 4px solid rgba(255,255,255,0.5); box-shadow: 0 15px 30px rgba(0,0,0,0.22); display: block; margin: 0 auto; background: rgba(255,255,255,0.15); }
   .curve-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 34px; background: #ffffff; border-radius: 36px 36px 0 0; }
 
   /* Sections */
@@ -97,7 +107,8 @@
   @media (min-width: 768px) {
     .nav-links { display: flex; }
     .brand-title { font-size: 30px; }
-    .hero h1 { font-size: 46px; }
+    .hero h1 { font-size: 36px; }
+    .hero h1 span { font-size: 54px; }
     .hero-btns { flex-direction: row; max-width: 520px; justify-content: center; }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
     .grid-2 { grid-template-columns: repeat(2, 1fr); }
@@ -116,7 +127,7 @@
     </div>
   </div>
 
-  <!-- Font Selection Bar (Try different fonts!) -->
+  <!-- Font Selection Bar -->
   <div class="font-bar">
     <span>Font Style:</span>
     <button class="font-btn active" onclick="setBrandFont('Cinzel', this)">1. Luxury Royal</button>
@@ -129,7 +140,7 @@
     <div class="nav">
       <div>
         <a href="#" id="logoText" class="brand-title">STYLE <span>TRENDZ</span></a>
-        <span class="brand-sub">Unisex Hair & Beauty Salon</span>
+        <span class="brand-sub">Men's Hair & Beauty Salon</span>
       </div>
       <div class="nav-links">
         <a href="#services">Price Menu</a>
@@ -142,12 +153,12 @@
 
     <div class="hero-content">
       <h1>Transform Your Look at <span id="heroBrand">STYLE TRENDZ SALON</span></h1>
-      <p>Expert Hair Styling, Precision Grooming & Luxury Beauty Care on Suchitra Road, Quthbullapur, Hyderabad.</p>
+      <p>Expert Men's Hair Styling, Precision Grooming & Luxury Beauty Care on Suchitra Road, Quthbullapur, Hyderabad.</p>
       <div class="hero-btns">
         <a href="#booking" class="btn-purple">BOOK APPOINTMENT →</a>
         <a href="#services" class="btn-white">VIEW PRICE MENU</a>
       </div>
-      <img src="https://unsplash.com" alt="STYLE TRENDZ SALON" class="hero-img">
+      <img src="shop.jpg" onerror="this.onerror=null;this.src='https://pexels.com';" alt="STYLE TRENDZ SALON" class="hero-img">
     </div>
 
     <div class="curve-bottom"></div>
@@ -157,7 +168,7 @@
   <section id="why-us" class="container">
     <div class="sec-head">
       <h2 class="sec-title">Why Choose US?</h2>
-      <p class="sec-sub">Trusted hair & beauty care on Suchitra Road, Quthbullapur</p>
+      <p class="sec-sub">Trusted men's hair & beauty care on Suchitra Road, Quthbullapur</p>
     </div>
     <div class="grid-4">
       <div class="feature-card">
@@ -253,28 +264,28 @@
     </div>
     <div class="gallery-grid">
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Salon Interior">
+        <img src="shop.jpg" onerror="this.onerror=null;this.src='https://pexels.com';" alt="Salon Interior">
         <div class="gallery-label">Salon Interior</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Haircut Styling">
+        <img src="https://pexels.com" alt="Haircut Styling">
         <div class="gallery-label">Haircut Styling</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Shave & Grooming">
+        <img src="https://pexels.com" alt="Shave & Grooming">
         <div class="gallery-label">Shave & Grooming</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Luxury Facials">
+        <img src="https://pexels.com" alt="Luxury Facials">
         <div class="gallery-label">Luxury Facials</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Head Massage">
+        <img src="https://pexels.com" alt="Head Massage">
         <div class="gallery-label">Head Massage</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Beauty Care">
-        <div class="gallery-label">Beauty Care</div>
+        <img src="https://pexels.com" alt="Men's Grooming">
+        <div class="gallery-label">Men's Grooming</div>
       </div>
     </div>
   </section>
