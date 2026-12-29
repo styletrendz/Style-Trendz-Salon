@@ -4,13 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STYLE TRENDZ SALON | Est. 2003 | Mr. Balu - Quthbullapur, Hyderabad</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: 'Poppins', sans-serif; background: #ffffff; color: #1f2937; line-height: 1.5; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #ffffff; color: #1f2937; line-height: 1.5; }
   a { text-decoration: none; }
 
   /* Top Announcement Bar */
@@ -33,7 +30,7 @@
   .nav-links { display: none; gap: 28px; font-size: 14px; font-weight: 600; }
   .nav-links a { color: #ffffff; }
   .owner-badge {
-    font-family: 'Cinzel', serif;
+    font-family: Georgia, 'Times New Roman', serif;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -54,8 +51,8 @@
 
   /* Main Brand Heading: Pure White with Black Shadow */
   .hero-main-title {
-    font-family: 'Cinzel', serif;
-    font-size: 46px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 44px;
     font-weight: 900;
     color: #ffffff;
     display: block;
@@ -66,7 +63,7 @@
 
   /* SALON Sub-heading (50% size): Pure White with Black Shadow */
   .hero-salon-sub {
-    font-family: 'Cinzel', serif;
+    font-family: Georgia, 'Times New Roman', serif;
     font-size: 22px;
     font-weight: 800;
     color: #ffffff;
@@ -142,7 +139,7 @@
 
   /* Footer */
   footer { background: #4c266d; color: #ffffff; text-align: center; padding: 28px 16px 88px; font-size: 13px; }
-  footer strong { font-family: 'Cinzel', serif; font-size: 19px; display: block; margin-bottom: 4px; letter-spacing: 1px; color: #ffffff; text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9); }
+  footer strong { font-family: Georgia, 'Times New Roman', serif; font-size: 19px; display: block; margin-bottom: 4px; letter-spacing: 1px; color: #ffffff; text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9); }
 
   /* Floating WhatsApp Action Button */
   .wa-float-btn {
@@ -168,8 +165,8 @@
   @media (min-width: 768px) {
     .nav-links { display: flex; }
     .owner-badge { font-size: 14px; padding: 6px 18px; }
-    .hero-main-title { font-size: 64px; }
-    .hero-salon-sub { font-size: 32px; }
+    .hero-main-title { font-size: 62px; }
+    .hero-salon-sub { font-size: 31px; }
     .hero-category-sub { font-size: 17px; }
     .hero-btns { flex-direction: row; max-width: 520px; justify-content: center; }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
@@ -213,7 +210,7 @@
         <a href="#booking" class="btn-purple">BOOK APPOINTMENT →</a>
         <a href="#services" class="btn-white">VIEW PRICE MENU</a>
       </div>
-      <img src="shop.jpg" onerror="this.onerror=null;this.src='https://unsplash.com';" alt="STYLE TRENDZ SALON" class="hero-img">
+      <img id="heroShopImg" src="shop.jpg" alt="STYLE TRENDZ SALON" class="hero-img">
     </div>
 
     <div class="curve-bottom"></div>
@@ -319,27 +316,27 @@
     </div>
     <div class="gallery-grid">
       <div class="gallery-item">
-        <img src="shop.jpg" onerror="this.onerror=null;this.src='https://unsplash.com';" alt="Salon Interior">
+        <img id="galImg1" src="shop.jpg" alt="Salon Interior">
         <div class="gallery-label">Salon Interior</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Haircut Styling">
+        <img id="galImg2" alt="Haircut Styling">
         <div class="gallery-label">Haircut Styling</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Shave & Grooming">
+        <img id="galImg3" alt="Shave & Grooming">
         <div class="gallery-label">Shave &amp; Grooming</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Luxury Facials">
+        <img id="galImg4" alt="Luxury Facials">
         <div class="gallery-label">Luxury Facials</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Head Massage">
+        <img id="galImg5" alt="Head Massage">
         <div class="gallery-label">Head Massage</div>
       </div>
       <div class="gallery-item">
-        <img src="https://unsplash.com" alt="Men's Grooming">
+        <img id="galImg6" alt="Men's Grooming">
         <div class="gallery-label">Men's Grooming</div>
       </div>
     </div>
@@ -401,12 +398,12 @@
         <p><strong>📞 Phone / WhatsApp:</strong> <a href="tel:+919848208059" style="color:#4c266d; font-weight:700;">+91 98482 08059</a></p>
         <p><strong>🕒 Timings:</strong> Open Daily: 9:00 AM – 9:30 PM</p>
         <div class="loc-btns">
-          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-purple">📍 Open in Google Maps</a>
+          <button type="button" id="openMapsBtn" class="btn-purple">📍 Open in Google Maps</button>
           <a href="tel:+919848208059" class="btn-pink-light">📞 Call Now: 98482 08059</a>
         </div>
       </div>
       <div class="map-box">
-        <iframe src="https://google.com" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        <iframe id="salonMapFrame" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
       </div>
     </div>
   </section>
@@ -418,32 +415,88 @@
   </footer>
 
   <!-- Floating WhatsApp Action Button -->
-  <a href="https://whatsapp.com." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="wa-float-btn">
-    <svg width="24" height="24" viewBox="0 0 32 32" fill="white" xmlns="http://w3.org">
+  <button type="button" id="waFloatBtn" aria-label="Chat on WhatsApp" class="wa-float-btn">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="white">
       <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.774-1.776a12.74 12.74 0 0 0 6.13 1.566h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.634-3.75-9.052A12.716 12.716 0 0 0 16.004 3.2zm0 23.43h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.02 1.054 1.074-3.92-.252-.402a10.606 10.606 0 0 1-1.628-5.65c0-5.862 4.77-10.632 10.634-10.632 2.84 0 5.51 1.106 7.516 3.114a10.562 10.562 0 0 1 3.114 7.52c0 5.864-4.77 10.628-10.636 10.628zm5.834-7.96c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.33 1.356.526 1.82.674.766.244 1.462.21 2.012.128.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.134-.292-.214-.612-.374z"/>
     </svg>
     <span>WhatsApp</span>
-  </a>
+  </button>
 
   <script>
-    document.getElementById("whatsappForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      var name = document.getElementById("custName").value.trim();
-      var phone = document.getElementById("custPhone").value.trim();
-      var service = document.getElementById("custService").value;
-      var date = document.getElementById("custDate").value;
-      var time = document.getElementById("custTime").value;
+    (function() {
+      var proto = "https:" + "//";
+      var phoneNum = "91" + "9848208059";
+      var placeQuery = encodeURIComponent("STYLE TRENDZ SALON, Jayaram Nagar, Suchitra Road, Quthbullapur, Hyderabad 500055");
 
-      var rawMsg = "Hello Mr. Balu (STYLE TRENDZ SALON)! I would like to book an appointment:\n\n" +
-                   "*Name:* " + name + "\n" +
-                   "*Phone:* " + phone + "\n" +
-                   "*Service:* " + service + "\n" +
-                   "*Date:* " + date + "\n" +
-                   "*Time:* " + time;
+      // 1. Set Embedded Google Map
+      var mapFrame = document.getElementById("salonMapFrame");
+      if (mapFrame) {
+        mapFrame.src = proto + "google.com" + placeQuery + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
+      }
 
-      var waUrl = "https://whatsapp.com" + encodeURIComponent(rawMsg);
-      window.open(waUrl, "_blank");
-    });
+      // 2. Open in Google Maps Button
+      var mapsBtn = document.getElementById("openMapsBtn");
+      if (mapsBtn) {
+        mapsBtn.addEventListener("click", function() {
+          window.location.href = proto + "google.com" + placeQuery;
+        });
+      }
+
+      // 3. Floating WhatsApp Button
+      var waBtn = document.getElementById("waFloatBtn");
+      if (waBtn) {
+        waBtn.addEventListener("click", function() {
+          var msg = encodeURIComponent("Hello Mr. Balu (STYLE TRENDZ SALON)! I would like to book an appointment.");
+          window.location.href = proto + "wa.me/" + phoneNum + "?text=" + msg;
+        });
+      }
+
+      // 4. Booking Form Submit to WhatsApp
+      var form = document.getElementById("whatsappForm");
+      if (form) {
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+          var name = document.getElementById("custName").value.trim();
+          var phone = document.getElementById("custPhone").value.trim();
+          var service = document.getElementById("custService").value;
+          var date = document.getElementById("custDate").value;
+          var time = document.getElementById("custTime").value;
+
+          var rawMsg = "Hello Mr. Balu (STYLE TRENDZ SALON)! I would like to book an appointment:\n\n" +
+                       "*Name:* " + name + "\n" +
+                       "*Phone:* " + phone + "\n" +
+                       "*Service:* " + service + "\n" +
+                       "*Date:* " + date + "\n" +
+                       "*Time:* " + time;
+
+          window.location.href = proto + "wa.me/" + phoneNum + "?text=" + encodeURIComponent(rawMsg);
+        });
+      }
+
+      // 5. Fallback Salon Images
+      var pexelsBase = proto + "pexels.com";
+      var fallbackPhotos = [
+        pexelsBase + "1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=800",
+        pexelsBase + "1319460/pexels-photo-1319460.jpeg?auto=compress&cs=tinysrgb&w=600",
+        pexelsBase + "897262/pexels-photo-897262.jpeg?auto=compress&cs=tinysrgb&w=600",
+        pexelsBase + "3757942/pexels-photo-3757942.jpeg?auto=compress&cs=tinysrgb&w=600",
+        pexelsBase + "3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=600",
+        pexelsBase + "2061820/pexels-photo-2061820.jpeg?auto=compress&cs=tinysrgb&w=600"
+      ];
+
+      var heroImg = document.getElementById("heroShopImg");
+      if (heroImg) {
+        heroImg.onerror = function() { this.onerror = null; this.src = fallbackPhotos[0]; };
+      }
+      var g1 = document.getElementById("galImg1");
+      if (g1) {
+        g1.onerror = function() { this.onerror = null; this.src = fallbackPhotos[0]; };
+      }
+      for (var i = 2; i <= 6; i++) {
+        var imgEl = document.getElementById("galImg" + i);
+        if (imgEl) { imgEl.src = fallbackPhotos[i - 1]; }
+      }
+    })();
   </script>
 </body>
 </html>
