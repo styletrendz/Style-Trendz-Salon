@@ -48,11 +48,10 @@
 
   .btn-purple { background: #5e3582; color: #ffffff; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(94,53,130,0.35); transition: 0.2s; border: none; cursor: pointer; font-size: 15px; }
   .btn-purple:hover { background: #472566; transform: translateY(-2px); }
-  .btn-white { background: #ffffff; color: #3b0764; font-weight: 700; padding: 14px 28px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 20px rgba(0,0,0,0.12); font-size: 15px; }
 
   .hero-content { max-width: 780px; margin: 0 auto; }
 
-  /* Main Brand Heading: Washed Font Style (Rubik Distressed) */
+  /* Main Brand Heading: Exact Washed Font Style (Rubik Distressed) */
   .hero-main-title {
     font-family: 'Rubik Distressed', Impact, system-ui, sans-serif;
     font-size: 46px;
@@ -90,7 +89,6 @@
   }
 
   .hero p { font-size: 15px; color: rgba(255,255,255,0.95); margin-bottom: 26px; }
-  .hero-btns { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 0 auto 28px; }
   .hero-img { width: 100%; max-width: 440px; height: 240px; object-fit: cover; border-radius: 24px; border: 4px solid rgba(255,255,255,0.5); box-shadow: 0 15px 30px rgba(0,0,0,0.22); display: block; margin: 0 auto; background: rgba(255,255,255,0.15); }
   .curve-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 34px; background: #ffffff; border-radius: 36px 36px 0 0; }
 
@@ -109,16 +107,6 @@
   .feature-card.purple .icon-box { background: #6b21a8; }
   .feature-card h3 { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 4px; }
   .feature-card p { font-size: 12px; color: #4b5563; }
-
-  /* Service Menu (Prices Removed) */
-  .bg-soft { background: #f9fafb; }
-  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
-  .price-card { background: #ffffff; border-radius: 24px; padding: 24px; border: 1px solid #fce7f3; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-  .price-card h3 { font-size: 20px; font-weight: 700; color: #581c87; margin-bottom: 16px; border-bottom: 2px solid #fdf2f8; padding-bottom: 10px; }
-  .price-list { list-style: none; }
-  .price-list li { display: flex; align-items: center; padding: 11px 0; border-bottom: 1px solid #f3f4f6; font-size: 15px; font-weight: 500; color: #1f2937; }
-  .price-list li:last-child { border-bottom: none; }
-  .price-list li::before { content: "✦"; color: #db2777; font-size: 12px; margin-right: 10px; }
 
   /* Gallery */
   .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -176,9 +164,7 @@
     .hero-main-title { font-size: 64px; }
     .hero-salon-sub { font-size: 31px; }
     .hero-category-sub { font-size: 17px; }
-    .hero-btns { flex-direction: row; max-width: 520px; justify-content: center; }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
     .gallery-grid { grid-template-columns: repeat(3, 1fr); }
     .gallery-item { height: 230px; }
   }
@@ -189,7 +175,7 @@
   <!-- Top Scrolling Offer Bar -->
   <div class="top-bar">
     <div class="marquee">
-      ✨ Welcome to Style Trendz Salon (Est. 2003), Suchitra Road, Quthbullapur | Hair Cut • Shave • Luxury Facials • Head Massage &amp; Skincare | Open Daily: 9:00 AM – 9:30 PM ✨
+      ✨ Welcome to Style Trendz Salon (Est. 2003), Suchitra Road, Quthbullapur | Men's Hair Styling, Precision Grooming &amp; Luxury Beauty Care | Open Daily: 9:00 AM – 9:30 PM ✨
     </div>
   </div>
 
@@ -198,9 +184,9 @@
     <div class="top-owner-bar">
       <span class="owner-badge">EST. 2003</span>
       <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#gallery">Gallery</a>
         <a href="#why-us">Why Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#booking">Book</a>
         <a href="#contact">Location</a>
       </div>
     </div>
@@ -212,9 +198,6 @@
       </h1>
       <span class="hero-category-sub">Men's Hair &amp; Beauty</span>
       <p>Trusted Since 2003 • Expert Men's Hair Styling, Precision Grooming &amp; Luxury Beauty Care on Suchitra Road, Quthbullapur, Hyderabad.</p>
-      <div class="hero-btns">
-        <a href="#services" class="btn-white">VIEW SERVICES MENU</a>
-      </div>
       <img id="heroShopImg" src="shop.jpg" alt="Style Trendz Salon" class="hero-img">
     </div>
 
@@ -245,70 +228,8 @@
       </div>
       <div class="feature-card purple">
         <div class="icon-box">★</div>
-        <h3>Best Value</h3>
-        <p>Quality grooming &amp; combo services</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Complete Services Menu (No Prices) -->
-  <section id="services" class="bg-soft">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-tag">Services</span>
-        <h2 class="sec-title">Our Complete Services Menu</h2>
-      </div>
-
-      <div class="grid-2">
-        <!-- Hair & Grooming -->
-        <div class="price-card">
-          <h3>✂ Hair &amp; Grooming</h3>
-          <ul class="price-list">
-            <li>Hair Cut</li>
-            <li>Shave</li>
-            <li>Hair Cut + Shave</li>
-            <li>Head Massage</li>
-          </ul>
-        </div>
-
-        <!-- Facials -->
-        <div class="price-card">
-          <h3>✦ Facials</h3>
-          <ul class="price-list">
-            <li>O² Facial</li>
-            <li>Aroma Facial</li>
-            <li>Gold Facial</li>
-            <li>Fruit Facial</li>
-            <li>Charcoal Mask</li>
-            <li>Tan Removal</li>
-          </ul>
-        </div>
-
-        <!-- Facial Combos -->
-        <div class="price-card">
-          <h3>★ Facial Combo Services</h3>
-          <ul class="price-list">
-            <li>Tan + O² Facial</li>
-            <li>Tan + Aroma Facial</li>
-            <li>Tan + Gold Facial</li>
-            <li>Tan + Fruit Facial</li>
-          </ul>
-        </div>
-
-        <!-- Skincare & Cleanup -->
-        <div class="price-card">
-          <h3>❀ Skincare &amp; Cleanup</h3>
-          <ul class="price-list">
-            <li>Tan + Gold Scrub</li>
-            <li>Tan + Fruit Scrub</li>
-            <li>Tan + Gold Massage</li>
-            <li>Tan + Fruit Massage</li>
-            <li>Gold Scrub</li>
-            <li>Fruit Scrub</li>
-            <li>Face Cleanup</li>
-            <li>Face Wash</li>
-          </ul>
-        </div>
+        <h3>Best Quality</h3>
+        <p>Premium grooming &amp; skincare experience</p>
       </div>
     </div>
   </section>
